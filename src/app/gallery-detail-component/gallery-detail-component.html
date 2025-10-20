@@ -10,8 +10,10 @@
 
 <div *ngIf="art">
   <h2>Art Details</h2>
+  <img [src]="art.imageUrl" />
   <p><strong>ID:</strong> {{ art.id }}</p>
   <p><strong>First Name:</strong> {{ art.name }}</p>
   <p><strong>Last Name:</strong> {{ art.artist }}</p>
   <p><strong>Department:</strong> {{ art.yearCreated }}</p>
+  <p><strong>Description:</strong> {{ art.description }}</p>
 </div>

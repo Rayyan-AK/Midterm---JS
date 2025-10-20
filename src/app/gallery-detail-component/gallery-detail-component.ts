@@ -1,8 +1,7 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {NgIf} from '@angular/common';
-import {Art} from '../Shared/Models/art';
+import {Art} from '../../art';
 import {ActivatedRoute} from '@angular/router';
-import {artData} from '../Shared/Data';
 import {ArtService} from '../Services/art-service';
 
 @Component({
@@ -17,7 +16,6 @@ export class GalleryDetailComponent implements OnInit{
 
   @Input() data?: Art;
   art?: Art;
-  artData: Art[] = [];
 
   constructor(
     private route: ActivatedRoute,
@@ -25,15 +23,9 @@ export class GalleryDetailComponent implements OnInit{
   ) {}
 
   ngOnInit():void {
-    this.artService.getArtPieces().subscribe(art => {
-      this.artData = art;
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    this.art = this.artService.getArtPieceById(id);
 
-      this.route.paramMap.subscribe(params => {
-        const id = Number(params.get('id'));
-        this.art = this.artData.find(a => a.id === id);
-
-      })
-    })
   }
 
 }

@@ -1,0 +1,39 @@
+.not-found-container {
+  text-align: center;
+  margin-top: 10%;
+  padding: 2rem;
+  background-color: lavender;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+h1 {
+  color: darkslateblue;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+p {
+  color: dimgray;
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.home-link {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  background-color: steelblue;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.home-link:hover {
+  background-color: royalblue;
+  transform: scale(1.05);
+}
