@@ -1,8 +1,7 @@
 import {Component, OnInit} from '@angular/core';
-import {Art} from '../Shared/Models/art';
-import {artData} from '../Shared/Data';
+import {Art} from '../../art';
 import {NgForOf} from '@angular/common';
-import {RouterLink} from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import {GalleryDetailComponent} from '../gallery-detail-component/gallery-detail-component';
 import {ArtService} from '../Services/art-service';
 
@@ -10,7 +9,6 @@ import {ArtService} from '../Services/art-service';
   selector: 'app-gallery-list-component',
   imports: [
     NgForOf,
-    RouterLink,
     GalleryDetailComponent
   ],
   templateUrl: './gallery-list-component.html',
@@ -18,22 +16,20 @@ import {ArtService} from '../Services/art-service';
 })
 export class GalleryListComponent implements OnInit{
 
+  selectedArt? : Art;
   artList: Art[] = [];
 
-  constructor(private artService:ArtService) {
-  }
+  constructor(
+    private artService:ArtService,
+    private router:Router
+  ) {}
 
   ngOnInit(): void {
-      this.artService.getArtPieces().subscribe({
-        next: (art: Art[]) => this.artList = art,
-        error:err => console.error("Error fetching Art Pieces", err),
-        complete:() => console.log("Art data fetch complete!")
-      })
+    this.artList = this.artService.getArtPieces();
   }
-
-  selectedArt? : Art;
-  selectArt(art:Art): void {
-    this.selectedArt = art;
+  selectArt(id:number): void {
+    this.selectedArt = this.artList.find(art => art.id === id);
+    this.router.navigate(['/art', id]);
   }
 
 }

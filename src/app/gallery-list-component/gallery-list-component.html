@@ -12,9 +12,8 @@
     </thead>
 
     <tbody>
-      <tr *ngFor="let art of artList"
-          (click)="selectArt(art)">
-        <td><a [routerLink]="['/art', art.id]">{{ art.id }}</a></td>
+      <tr *ngFor="let art of artList" (click)="selectArt(art.id)">
+        <td>{{ art.id }}</td>
         <td>{{ art.name }}</td>
         <td>{{ art.artist }}</td>
         <td>{{ art.yearCreated }}</td>
@@ -24,5 +23,5 @@
 </div>
 
 <div>
-  <app-gallery-detail-component [data]="selectedArt"></app-gallery-detail-component>
+  <app-gallery-detail-component [art]="selectedArt"></app-gallery-detail-component>
 </div>

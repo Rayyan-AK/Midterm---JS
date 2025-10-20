@@ -3,4 +3,6 @@ export interface Art {
   name:string,
   artist:string,
   yearCreated:number
+  description:string;
+  imageUrl:string;
 }
